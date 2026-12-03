@@ -8,9 +8,15 @@
  * the selection and reapplies it at every stream start, so this service only
  * has to set the controls when the orientation changes.
  *
- * Kernel default layout: in landscape with the keyboard connector below the
- * screen, PR/SL are on the right and PL/SR on the left. In portrait the P pair
- * and the S pair are the two sides.
+ * Speaker positions, measured with the tablet held in portrait:
+ *
+ *     PL ---- SR    (top)
+ *     |        |
+ *     SL ---- PR    (bottom)
+ *
+ * So in portrait PL+SL are left and SR+PR right; in landscape the top pair
+ * (PL+SR) is one side and the bottom pair (SL+PR) the other. The kernel
+ * default (PL/SR left, PR/SL right) is one of the two landscapes.
  *
  * License: WTFPL
  */
@@ -28,11 +34,13 @@ struct Layout {
     int pl, pr, sl, sr;
 };
 
-// Kernel default: landscape, keyboard connector below the screen.
+// Landscape: top pair (PL+SR) left, bottom pair (SL+PR) right = kernel default.
+// Which of Qt's two landscapes this is still needs checking on the device.
 const Layout LANDSCAPE          = {0, 1, 1, 0};
 const Layout LANDSCAPE_INVERTED = {1, 0, 0, 1};
-const Layout PORTRAIT           = {0, 0, 1, 1};
-const Layout PORTRAIT_INVERTED  = {1, 1, 0, 0};
+// Portrait (measured): PL+SL left, SR+PR right.
+const Layout PORTRAIT           = {0, 1, 0, 1};
+const Layout PORTRAIT_INVERTED  = {1, 0, 1, 0};
 
 bool setSlot(snd_ctl_t *ctl, const char *amp, int slot)
 {
