@@ -1,24 +1,19 @@
 Name:       pipa-audio-rotation
 
 Summary:    Xiaomi Pad 6 audio rotation service
-Version:    1.0
+Version:    2.0
 Release:    1
 License:    WTFPL
 URL:        http://example.org/
 Source0:    %{name}-%{version}.tar.bz2
-Requires:   pulseaudio
-Requires:   alsa-utils
 BuildRequires:  pkgconfig(Qt5Core)
-BuildRequires:  pkgconfig(Qt5Quick)
-BuildRequires:  pkgconfig(Qt5DBus)
-BuildRequires:  pkgconfig(Qt5Sensors)
-BuildRequires:  desktop-file-utils
+BuildRequires:  pkgconfig(Qt5Gui)
 BuildRequires:  cmake
-BuildRequires:  pulseaudio-devel
 BuildRequires:  alsa-lib-devel
 
 %description
-%{Summary}
+%{Summary}: swaps the speaker channels to follow the screen
+orientation using the aw88261 "Slot Select" controls (mainline kernel).
 
 %prep
 %setup -q -n %{name}-%{version}
