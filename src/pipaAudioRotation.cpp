@@ -34,8 +34,8 @@ struct Layout {
     int pl, pr, sl, sr;
 };
 
-// Landscape: top pair (PL+SR) left, bottom pair (SL+PR) right = kernel default.
-// Which of Qt's two landscapes this is still needs checking on the device.
+// Landscape (checked on the device): top pair (PL+SR) left, bottom pair
+// (SL+PR) right = kernel default.
 const Layout LANDSCAPE          = {0, 1, 1, 0};
 const Layout LANDSCAPE_INVERTED = {1, 0, 0, 1};
 // Portrait (measured): PL+SL left, SR+PR right.
